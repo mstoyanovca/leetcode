@@ -6,21 +6,16 @@ public class ReverseLinkedList2 {
         previous.next = head;
         ListNode result = previous;
 
-        int i = 0;
-        while (i < left - 1) {
+        for (int i = 1; i < left; i++) {
             previous = head;
             head = head.next;
-            i++;
         }
 
-        while (i < right - 1) {
+        for (int i = left; i < right; i++) {
             ListNode next = head.next;
-
             head.next = next.next;
             next.next = previous.next;
             previous.next = next;
-
-            i++;
         }
 
         return result.next;
