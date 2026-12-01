@@ -2,20 +2,18 @@ package top_interview_150.linked_list;
 
 public class RemoveNthNodeFromEndOfList {
     ListNode removeNthFromEnd(ListNode head, int n) {
-        if (head == null) return null;
-        ListNode left = head;
-        ListNode right = head;
+        ListNode previous = new ListNode();
+        previous.next = head;
+        ListNode result = previous;
 
-        for (int i = 0; i < n; i++) right = right.next;
-        if (right == null) return head.next;
+        for (int i = 1; i < n; i++) head = head.next;
 
-        while (right.next != null) {
-            left = left.next;
-            right = right.next;
+        while (head.next != null) {
+            head = head.next;
+            previous = previous.next;
         }
-        // left is the node to remove:
-        left.next = left.next.next;
+        previous.next = previous.next.next;
 
-        return head;
+        return result.next;
     }
 }

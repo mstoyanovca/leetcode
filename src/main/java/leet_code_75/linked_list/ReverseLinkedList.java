@@ -2,16 +2,16 @@ package leet_code_75.linked_list;
 
 public class ReverseLinkedList {
     ListNode reverseList(ListNode head) {
-        ListNode previous = null;
-        ListNode current = head;
+        ListNode previous = new ListNode();
+        previous.next = head;
 
-        while (current != null) {
-            ListNode next = current.next;
-            current.next = previous;
-            previous = current;
-            current = next;
+        while (head != null && head.next != null) {
+            ListNode next = head.next;
+            head.next = next.next;
+            next.next = previous.next;
+            previous.next = next;
         }
 
-        return previous;
+        return previous.next;
     }
 }
