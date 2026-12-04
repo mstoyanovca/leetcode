@@ -1,10 +1,11 @@
 package top_interview_150.binary_tree;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class ConstructFromInorderPostorder {
     private int postorderIndex;
-    private final HashMap<Integer, Integer> inorderMap = new HashMap<>();
+    private final Map<Integer, Integer> inorderMap = new HashMap<>();
 
     // preorder gives the root first
     // postorder gives the root last

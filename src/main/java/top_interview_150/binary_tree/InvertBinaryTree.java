@@ -4,6 +4,22 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public class InvertBinaryTree {
+    // DFS with recursion;
+    // time complexity O(n)
+    // space complexity O(1)
+    TreeNode invertTreeRecursive(TreeNode root) {
+        if (root == null) return null;
+
+        TreeNode left = root.left;
+        root.left = root.right;
+        root.right = left;
+
+        invertTree(root.left);
+        invertTree(root.right);
+
+        return root;
+    }
+
     // DFS with a dequeue;
     // time complexity O(n)
     // space complexity O(n)
@@ -28,24 +44,6 @@ public class InvertBinaryTree {
                 dequeue.add(node.right);
             }
         }
-
-        return root;
-    }
-
-    // DFS with recursion;
-    // time complexity O(n)
-    // space complexity O(1)
-    TreeNode invertTreeRecursive(TreeNode root) {
-        if (root == null) {
-            return null;
-        }
-
-        TreeNode left = root.left;
-        root.left = root.right;
-        root.right = left;
-
-        invertTree(root.left);
-        invertTree(root.right);
 
         return root;
     }

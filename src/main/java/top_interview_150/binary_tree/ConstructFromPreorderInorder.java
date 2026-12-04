@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ConstructFromPreorderInorder {
-    private int preorderIndex = 0;
+    private int preorderIndex;
     private final Map<Integer, Integer> inorderMap = new HashMap<>();
 
     // preorder gives the root first
@@ -13,9 +13,11 @@ public class ConstructFromPreorderInorder {
     // time complexity O(n)
     // space complexity O(n)
     TreeNode buildTree(int[] preorder, int[] inorder) {
-        for (int i = 0; i < inorder.length; i++) inorderMap.put(inorder[i], i);
+        int n = inorder.length;
+        preorderIndex = 0;
+        for (int i = 0; i < n; i++) inorderMap.put(inorder[i], i);
 
-        return buildSubTree(preorder, 0, inorder.length - 1);
+        return buildSubTree(preorder, 0, n - 1);
     }
 
     private TreeNode buildSubTree(int[] preorder, int subtreeStart, int subtreeEnd) {
@@ -26,6 +28,7 @@ public class ConstructFromPreorderInorder {
         int inorderIndex = inorderMap.get(rootVal);
 
         TreeNode root = new TreeNode(rootVal);
+        // don't swap next 2 lines:
         root.left = buildSubTree(preorder, subtreeStart, inorderIndex - 1);
         root.right = buildSubTree(preorder, inorderIndex + 1, subtreeEnd);
 
