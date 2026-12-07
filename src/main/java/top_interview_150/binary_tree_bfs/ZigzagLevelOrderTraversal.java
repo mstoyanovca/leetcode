@@ -7,26 +7,31 @@ import java.util.Queue;
 
 public class ZigzagLevelOrderTraversal {
     List<List<Integer>> zigzagLevelOrder(TreeNode root) {
-        Queue<TreeNode> queue = new ArrayDeque<>();
-        List<List<Integer>> result = new ArrayList<>();
-        boolean reverse = false;
+        boolean leftToRight = true;
+        final Queue<TreeNode> bfs = new ArrayDeque<>();
+        if (root != null) {
+            bfs.offer(root);
+        }
+        final List<List<Integer>> result = new ArrayList<>();
 
-        if (root != null) queue.add(root);
-
-        while (!queue.isEmpty()) {
-            int size = queue.size();
+        while (!bfs.isEmpty()) {
+            int size = bfs.size();
             List<Integer> level = new ArrayList<>();
 
             for (int i = 0; i < size; i++) {
-                TreeNode current = queue.remove();
+                TreeNode current = bfs.poll();
                 level.add(current.val);
 
-                if (current.right != null) queue.add(current.right);
-                if (current.left != null) queue.add(current.left);
+                if (current.left != null) {
+                    bfs.add(current.left);
+                }
+                if (current.right != null) {
+                    bfs.add(current.right);
+                }
             }
 
-            reverse = !reverse;
-            result.add(reverse ? level.reversed() : level);
+            result.add(leftToRight ? level : level.reversed());
+            leftToRight = !leftToRight;
         }
 
         return result;

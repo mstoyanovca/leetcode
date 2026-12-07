@@ -6,20 +6,20 @@ import java.util.List;
 import java.util.Queue;
 
 public class RightSideView {
-    private final Queue<TreeNode> queue = new ArrayDeque<>();
-    private final List<Integer> result = new ArrayList<>();
-
     List<Integer> rightSideView(TreeNode root) {
-        if (root != null) queue.add(root);
+        final Queue<TreeNode> bfs = new ArrayDeque<>();
+        if (root != null) bfs.add(root);
+        final List<Integer> result = new ArrayList<>();
 
-        while (!queue.isEmpty()) {
-            int size = queue.size();
+        while (!bfs.isEmpty()) {
+            int size = bfs.size();
+
             for (int i = 0; i < size; i++) {
-                TreeNode current = queue.remove();
+                TreeNode current = bfs.remove();
                 if (i == 0) result.add(current.val);
 
-                if (current.right != null) queue.add(current.right);
-                if (current.left != null) queue.add(current.left);
+                if (current.right != null) bfs.add(current.right);
+                if (current.left != null) bfs.add(current.left);
             }
         }
 

@@ -7,9 +7,7 @@ public class FlattenToLinkedLIst {
     private TreeNode previous = null;
 
     // time complexity O(n)
-    // space complexity O(n)
-    // the problem is asking for the preorder list of the tree;
-    // this solution has O(n) space complexity, but it is more intuitive;
+    // space complexity O(h), classic pre-order traversal
     void flatten(TreeNode root) {
         List<TreeNode> nodes = new ArrayList<>();
         preorder(root, nodes);
@@ -30,7 +28,7 @@ public class FlattenToLinkedLIst {
     }
 
     // time complexity O(n)
-    // space complexity O(1)
+    // space complexity O(1), in-place
     void flatten2(TreeNode root) {
         if (root == null) return;
 
