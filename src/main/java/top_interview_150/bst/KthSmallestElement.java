@@ -1,26 +1,23 @@
 package top_interview_150.bst;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class KthSmallestElement {
-    // this problem asks for the inorder list of the tree
-    // time complexity O(n)
-    // space complexity O(n)
-    int kthSmallest(TreeNode root, int k) {
-        List<TreeNode> inorderList = new ArrayList<>();
-        buildInorderList(root, inorderList);
-        return inorderList.get(k - 1).val;
-    }
+    private int counter = 0;
+    private int result = 0;
 
-    // inorder = left - root - right
-    private void buildInorderList(TreeNode root, List<TreeNode> inorder) {
+    // time complexity O(n)
+    // space complexity O(h)
+    int kthSmallest(TreeNode root, int k) {
         if (root == null) {
-            return;
+            return -1;
         }
 
-        buildInorderList(root.left, inorder);
-        inorder.add(root);
-        buildInorderList(root.right, inorder);
+        kthSmallest(root.left, k);
+        counter++;
+        if (counter == k) {
+            result = root.val;
+        }
+        kthSmallest(root.right, k);
+
+        return result;
     }
 }
