@@ -1,6 +1,8 @@
 package top_interview_150.binary_search;
 
 public class FindPeakElement {
+    // time complexity O(log(n))
+    // space complexity O(1)
     public int findPeakElement(int[] nums) {
         int left = 0;
         int right = nums.length - 1;
