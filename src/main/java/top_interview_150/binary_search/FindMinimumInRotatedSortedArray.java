@@ -8,16 +8,17 @@ public class FindMinimumInRotatedSortedArray {
         while (left <= right) {
             int middle = left + (right - left) / 2;
 
-            if ((middle - 1 < 0 || nums[middle] < nums[middle - 1]) && (middle + 1 > nums.length - 1 || nums[middle] < nums[middle + 1])) {
+            if ((middle <= 0 || nums[middle] < nums[middle - 1]) && (middle >= nums.length - 1 || nums[middle] < nums[middle + 1])) {
                 return nums[middle];
             } else if (nums[middle] >= nums[left] && nums[middle] > nums[right]) {
-                // the left side is ordered, the smaller elements are on the left:
+                // the left side is sorted:
                 left = middle + 1;
             } else {
+                // the right side is sorted:
                 right = middle - 1;
             }
         }
 
-        return 0;
+        return -1;
     }
 }
