@@ -1,6 +1,7 @@
 package top_interview_150.bit;
 
 public class BitwiseAndOfNumberRange {
+    // common binary prefix algorithm
     public int rangeBitwiseAnd(int left, int right) {
         int counter = 0;
 
