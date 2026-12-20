@@ -1,6 +1,7 @@
 package top_interview_150.math;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class MaxPoints {
     public int maxPoints(int[][] points) {
@@ -8,7 +9,7 @@ public class MaxPoints {
         int result = 1;
 
         for (int i = 0; i < n; i++) {
-            HashMap<Double, Integer> map = new HashMap<>();
+            Map<Double, Integer> map = new HashMap<>();
 
             for (int j = 0; j < n; j++) {
                 if (i == j) continue;
